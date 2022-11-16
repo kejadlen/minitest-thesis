@@ -31,10 +31,10 @@ class Minitest::ThesisTest < Minitest::Thesis
   # 1001]``, and then lowering the length by two, turning it into ``[1001]`` as
   # desired.
   def test_finds_small_list_even_with_bad_lists
-    bad_list = Possibility.new(
-      ->(tc) { n = tc.choice(10); Array.new(n) { tc.choice(10_000) }},
-      name: "bad_list",
-    )
+    bad_list = Possibility.new("bad_list") {|tc|
+      n = tc.choice(10)
+      Array.new(n) { tc.choice(10_000) }
+    }
 
     (0...10).each do |seed|
       out, _ = capture_io do
@@ -321,7 +321,10 @@ class Minitest::ThesisTest < Minitest::Thesis
 
   def test_selected_possibility
     run_test("selected_possibility", database: {}) do |tc|
-      n = tc.any(integers(0, 5).satisfying(&:even?))
+      n = tc.any(
+        integers(0, 5)
+          .satisfying(&:even?)
+      )
       assert n.even?
     end
   end
