@@ -1,6 +1,6 @@
 require "test_helper"
 
-class Minitest::ThesisTest < Minitest::Thesis
+class Minitest::ThesisTest < Minitest::Thesis::Test
   class Failure < StandardError; end
 
   def test_finds_small_list
