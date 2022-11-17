@@ -104,7 +104,7 @@ module Minitest
       def just(value) = Possibility.new("just(#{value})") { value }
 
       # No possible values. i.e. Any call to `any` will reject the test case.
-      def nothing = Possibility.new {|tc| tc.reject }
+      def nothing = Possibility.new("nothing") {|tc| tc.reject }
 
       # Possible values can be any value possible for one of `possibilities`.
       def mix_of(*possibilities)
