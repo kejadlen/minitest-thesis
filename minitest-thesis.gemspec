@@ -1,6 +1,6 @@
 lib = File.expand_path("../lib", __FILE__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
-require "minitest/thesis"
+require "minitest/thesis/version"
 
 Gem::Specification.new do |spec|
   spec.name          = "minitest-thesis"
@@ -39,4 +39,5 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency "rake", "~> 13.0"
   spec.add_development_dependency "minitest", "~> 5.16"
   spec.add_development_dependency "pry", "~> 0.14"
+  spec.add_development_dependency "ruby-lsp", "~> 0.3"
 end
